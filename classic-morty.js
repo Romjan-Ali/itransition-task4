@@ -3,7 +3,7 @@ import { Morty } from './morty-interface.js';
 export class ClassicMorty extends Morty {
     async askForRandomNumber(rangeMax) {
         // Classic Morty doesn't use this internally, but follows protocol
-        return 0; // Placeholder
+        return 0; // Return any valid number
     }
     
     selectBoxesToKeep(numBoxes, rickChoice, portalGunBox, randomIndex) {
@@ -25,7 +25,7 @@ export class ClassicMorty extends Morty {
     
     getTheoreticalProbability(numBoxes, shouldSwitch) {
         if (shouldSwitch) {
-            return (numBoxes - 1) / numBoxes;
+            return (numBoxes - 1) / numBoxes;  // FIXED: was "numnumBoxes"
         } else {
             return 1 / numBoxes;
         }

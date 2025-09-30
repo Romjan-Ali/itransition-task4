@@ -6,7 +6,6 @@ async function main() {
     try {
         const args = ArgumentParser.parseArgs();
         
-        // Use registry instead of dynamic loading
         const morty = MortyRegistry.getMorty(args.mortyClassName || 'ClassicMorty');
         
         const game = new GameCore(args.numBoxes, morty);

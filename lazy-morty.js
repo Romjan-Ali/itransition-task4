@@ -1,23 +1,26 @@
 import { Morty } from './morty-interface.js';
 
 export class LazyMorty extends Morty {
-    chooseBoxesToRemove(numBoxes, rickChoice, portalGunBox) {
-        const boxesToRemove = [];
-        
-        for (let box = 0; box < numBoxes; box++) {
-            if (box !== rickChoice && box !== portalGunBox) {
-                boxesToRemove.push(box);
-                if (boxesToRemove.length === numBoxes - 2) {
-                    break;
-                }
-            }
-        }
-        
-        return boxesToRemove;
+    async askForRandomNumber(rangeMax) {
+        // Lazy Morty doesn't use random numbers internally
+        return 0; // Just return any valid number
     }
     
-    finalBoxSelection(remainingBoxes, randomIndex) {
-        return remainingBoxes;
+    selectBoxesToKeep(numBoxes, rickChoice, portalGunBox, randomIndex) {
+        const allBoxes = Array.from({ length: numBoxes }, (_, i) => i);
+        const boxesToKeep = [rickChoice];
+        
+        // Lazy strategy: always keep the portal gun if Rick was wrong
+        if (rickChoice !== portalGunBox) {
+            boxesToKeep.push(portalGunBox);
+            return boxesToKeep;
+        }
+        
+        // If Rick was right, keep the lowest index box
+        const otherBoxes = allBoxes.filter(box => box !== rickChoice);
+        boxesToKeep.push(otherBoxes[0]); // Always pick the first one (lazy!)
+        
+        return boxesToKeep;
     }
     
     getTheoreticalProbability(numBoxes, shouldSwitch) {
